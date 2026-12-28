@@ -1,0 +1,141 @@
+/* ─────────────────────────────────────────────────────────────────────────
+   reset.css — Reset CSS mínimo (LGMDM)
+   Carga: SEGUNDO (después de tokens.css)
+   Normaliza box-model y comportamiento base del navegador.
+   ───────────────────────────────────────────────────────────────────────── */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  font-size: var(--text-base);
+  line-height: 1.45;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  scroll-behavior: smooth;
+}
+
+body,
+h1, h2, h3, h4, h5, h6,
+p, figure, blockquote, dl, dd,
+ul, ol {
+  margin: 0;
+  padding: 0;
+}
+
+ul[role="list"],
+ol[role="list"] {
+  list-style: none;
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+a,
+[role="button"] {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+input:focus-visible,
+button:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[role="slider"]:focus-visible {
+  /* Una sola voz de foco (latón de la identidad); antes este bloque usaba
+     --ui-accent (señal de medición) mientras la skin usaba --ui-warm. */
+  outline: 2px solid var(--ui-warm);
+  outline-offset: 2px;
+}
+
+[role="dialog"], .modal, .pro-overlay {
+  overscroll-behavior: contain;
+}
+
+html {
+  scroll-margin-top: var(--lg-header-h, var(--lg-shell-header-h));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ── Dim de foco de ventana (audio-ui: dim interface when unfocused) ──
+   body.lg-window-dim lo pone features/ui/focus-dim.ts al perder el foco de
+   la ventana. Graduado a la identidad "Consola grabada": sin grayscale(1)
+   (mataría el latón y las señales de medición) — leve desaturación. */
+body.lg-window-dim #app,
+body.lg-window-dim {
+  filter: saturate(0.88) brightness(0.97);
+  transition: filter 0.45s ease;
+}
+@media (prefers-reduced-transparency: reduce) {
+  body.lg-window-dim #app,
+  body.lg-window-dim { filter: none; }
+}
+
+/* ── Escala tipográfica (auditoría de tamaños) ───────────────────────────────
+   small: el default de UA es 0.8333em RELATIVO al padre → en la consola daba
+   8.33px (padre 10px), 9.17px (11px) y 10.83px (13px) — ilegibles y fuera de
+   la escala de tokens (10/11/12/13/14/16/20). Un solo paso de escala: 10px.
+   font-synthesis: none — IBM Plex Mono y Archivo Narrow se self-hostean solo
+   en 500/600/700; con font-weight 800/900 (~82 usos medidos) el browser
+   inventaba FAUX BOLD (misma clase de defecto que el italic sintético).
+   Archivo var (100-900) sigue interpolando pesos REALES, sin síntesis. */
+small { font-size: var(--text-2xs); }
+* { font-synthesis: none; }
+
+/* ── Blindaje del atributo hidden (cross-navegador) ─────────────────────────
+   BUGFIX ("visibility: hidden !important … roto" al presentar el análisis
+   post-mastering con referencia): [hidden] es un atributo CUYO ESTILO LO
+   PONE EL NAVEGADOR y los navegadores discrepan (display:none vs
+   visibility:hidden !important). Con un display de autor desafiándolo
+   (p.ej. .lg-workspace-workspace { display: flex }), el navegador del usuario
+   computaba visibility:hidden !important = elemento CON LAYOUT pero INVISIBLE
+   ("roto"). Regla única y determinista: hidden = sin layout, en todos los
+   navegadores. (El código ya gestiona bien el atributo — workspace-tabs setea
+   s.hidden por workspace — pero el estado ambiguo no debe depender del UA.) */
+*[hidden] {
+  display: none !important;
+}

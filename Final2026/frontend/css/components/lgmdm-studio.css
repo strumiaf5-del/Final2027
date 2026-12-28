@@ -1,0 +1,613 @@
+/* ═══════════════════════════════════════════════════════════
+   LGMDM Studio Console & Workspace — reglas para clases HTML
+   huérfanas. Generadas en Fase 9 (2026-09-15) para resolver
+   la auditoría HTML→CSS de 109+ clases sin estilo.
+   Estas reglas NO duplican estilos canónicos; sólo dan
+   layout/visual mínimo coherente con el design system.
+   ═══════════════════════════════════════════════════════════ */
+
+/* ── App grid / shell layout (geometry owned by layout-shell.css) ── */
+.lg-app-grid {
+  min-height: 0;
+}
+.lg-sidebar {
+  min-width: 0;
+}
+.lg-content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+.lg-content-shell {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  min-height: 0;
+  width: 100%;
+}
+.lg-workspace-region {
+  min-width: 0;
+}
+
+/* ── Workspace tabs (Studio Console / Analysis / Presets) ── */
+.lg-workspace-workspace-shell {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.lg-workspace-workspace-tab {
+  /* touch-area mínima 24px (medidas: 16px de alto — el peor objetivo de toda
+     la consola). El área crece, el look queda centrado. */
+  flex: 1; line-height: normal;
+  min-height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.console-workspace { display: none; }
+.console-workspace.active { display: flex; flex-direction: column; gap: var(--space-2); }
+
+/* ── Master Bus console ── */
+.lg-console {
+  display: flex;
+  flex-direction: column;
+}
+.lg-console-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.lg-console-title { display: flex; flex-direction: column; gap: 2px; }
+.lg-kicker { line-height: 1;
+}
+.lg-muted { color: var(--ui-muted); font-size: var(--text-xs); }
+.lg-console-actions { display: flex; gap: var(--space-1); }
+.lg-workspace-preset-badge {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, var(--ui-accent2-ghost), var(--ui-accent-ghost));
+  border: 1px solid var(--ui-border-strong);
+  font-family: var(--ui-font-label, sans-serif); font-weight: 700; font-size: var(--text-2xs); line-height: 1;
+  letter-spacing: 0.16em;
+  color: var(--ui-text);
+}
+
+/* ── Main console panels ── */
+.lg-console-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.75fr) minmax(260px, 0.85fr);
+  gap: 12px;
+}
+.lg-panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.lg-panel-kicker {
+  font-family: var(--ui-font-label, sans-serif); font-weight: 700; font-size: var(--text-2xs); line-height: 1;
+  letter-spacing: 0.16em;
+  color: var(--ui-accent);
+  text-transform: uppercase;
+}
+.lg-readouts {
+  font-family: var(--ui-font-mono, monospace); font-weight: 600; font-size: var(--text-xs); line-height: normal;
+  color: var(--ui-muted);
+}
+.lg-wave-stage {
+  width: 100%;
+}
+.lg-wave-grid {
+  position: absolute; inset: 0;
+}
+.lg-wave-marker {
+  position: absolute;
+  top: var(--space-1);
+  font-family: var(--ui-font-label, sans-serif); font-weight: 600; font-size: var(--text-2xs); line-height: normal;
+  color: var(--ui-muted);
+  pointer-events: none;
+}
+.lg-wave-marker-left { left: 8px; }
+.lg-wave-marker-right { right: 8px; }
+.lg-wave-playhead {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  pointer-events: none;
+  transform: translateX(0);
+}
+.lg-wave-footer {
+  gap: 12px;
+  margin-top: 8px; font-weight: 600; line-height: normal;
+}
+
+/* ── Meter rack (L/R meters) ── */
+.lg-meter-rack {
+  gap: var(--space-4);
+}
+.lg-meter-head { line-height: normal;
+  color: var(--ui-accent);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.lg-tall-meter span { line-height: normal; }
+.lg-meter-fill {
+  position: absolute;
+  bottom: 0; left: 0;
+  height: 0%;
+}
+.lg-meter-numbers {
+  justify-content: space-between;
+  font-family: var(--ui-font-mono, monospace); font-weight: 600; font-size: var(--text-2xs); line-height: normal;
+  color: var(--ui-muted);
+  margin-top: var(--space-1);
+}
+
+/* ── Transport group ── */
+.lg-transport-group {
+  border-radius: var(--radius);
+}
+.lg-transport-hint { font-weight: 600; line-height: normal;
+  margin-left: auto;
+}
+.lg-transport-status {
+  font-family: var(--ui-font-label, sans-serif); font-weight: 700; font-size: var(--text-xs); line-height: normal;
+  color: var(--ui-text);
+}
+
+/* ── Live indicator ── */
+.lg-live {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-family: var(--ui-font-label, sans-serif); font-weight: 700; font-size: var(--text-2xs); line-height: normal;
+  color: var(--ui-good);
+  text-transform: uppercase;
+}
+.lg-live::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ui-good);
+  box-shadow: 0 0 8px var(--ui-good);
+  animation: lg-live-pulse 1.6s ease-in-out infinite;
+}
+@keyframes lg-live-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+/* F5.12 — Pausar animaciones decorativas cuando el modal Pro está cerrado
+   (reduce CPU/GPU cuando el modal no está visible). El rAF loop se cancela
+   en teardownProFeatures(); aquí solo detenemos animaciones CSS decorativas. */
+.pro-overlay:not(.is-open) .lg-live::before,
+.pro-overlay:not(.is-open) [class*="-pulse"] {
+  animation-play-state: paused;
+}
+
+/* ── Inline note (helper text inline en labels) ── */
+.lg-inline-note {
+  display: inline-block;
+  margin-left: var(--space-1);
+  font-family: var(--sans); font-weight: 500; font-size: var(--text-2xs); line-height: normal;
+  color: var(--ui-faint);
+  text-transform: none;
+}
+
+/* ── Workspace presets ── */
+.lg-workspace-presets-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: var(--space-2);
+}
+.lg-workspace-preset-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-family: var(--ui-font-label, sans-serif); font-weight: 700; font-size: var(--text-2xs); line-height: normal;
+  letter-spacing: 0.16em;
+  color: var(--ui-accent);
+  text-transform: uppercase;
+}
+.lg-workspace-preset-head h3 {
+  font-family: var(--sans);
+  font-size: var(--text-md);
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: normal;
+  color: var(--ui-text);
+  margin: 0 0 2px 0;
+}
+.lg-workspace-preset-head p {
+  font-family: var(--sans);
+  font-size: var(--text-xs);
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: normal;
+  color: var(--ui-muted);
+  margin: 0;
+}
+
+/* ── Workspace workspace (legacy alias) ── */
+.lg-workspace-workspace { display: flex; flex-direction: column; gap: 12px; }
+.lg-workspace-workspace.active { display: flex; }
+.lg-workspace-workspace:not(.active) { display: none; }
+
+/* ── Workspace context (header de Master Bus — oculto por redundancia con topbar) ── */
+
+/* FIX revisión: bloque .lg-chain/.lg-chain-panel/.lg-chain-arrow eliminado
+   (0 elementos en index.html ni creación dinámica en src). */
+
+/* ── Mixer side panel ── */
+.mxr-side-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: 12px;
+}
+
+/* ── AB cluster (within lg-console-controlbar) ── */
+
+/* ── EQ bands container ── */
+.eq-bands-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+  gap: var(--space-1);
+  padding: 8px;
+  background: var(--ui-panel-strong);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--radius-md);
+}
+
+/* ── Compact utility ── */
+.compact { font-size: var(--text-md); }
+.brand-copy { line-height: 1.2; }
+
+/* ── Header button variants ── */
+.header-btn--wide { padding: 8px var(--space-3); }
+
+/* ── Mixer channels (mxr-*) ── */
+.mxr-channel {
+  display: grid;
+  grid-template-columns: minmax(120px, 1fr) 80px 80px 60px;
+  gap: 8px;
+  align-items: center;
+  padding: var(--space-2);
+}
+.mxr-ch-header { display: flex; align-items: center; gap: 8px; }
+.mxr-ch-name { line-height: normal; flex: 1; }
+.mxr-ch-details { font-family: var(--ui-font-mono, monospace); font-weight: 500; font-size: var(--text-2xs); line-height: normal; color: var(--ui-muted); }
+.mxr-ch-close {
+  /* FIX revisión hit-areas (22→24px): objetivo táctil mínimo WCAG 2.2 (AA). */
+  width: 24px; height: 24px;
+}
+.mxr-ch-close:hover { border-color: var(--ui-danger); }
+
+.mxr-fader-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.mxr-fader-val { line-height: normal;
+}
+.mxr-fader-placeholder {
+  width: 36px;
+  height: 80px;
+  background: var(--ui-surface-3);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--radius-xs);
+}
+
+.mxr-pan-row {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.mxr-pan-label {
+  font-family: var(--ui-font-label, sans-serif); font-weight: 700; font-size: var(--text-2xs); line-height: normal;
+  letter-spacing: 0.16em;
+  color: var(--ui-muted);
+  text-transform: uppercase;
+}
+.mxr-pan-slider {
+  width: 60px;
+  accent-color: var(--ui-accent);
+}
+.mxr-pan-val {
+  font-family: var(--ui-font-mono, monospace); font-weight: 600; font-size: var(--text-2xs); line-height: normal;
+  color: var(--ui-text);
+}
+
+.mxr-vu-wrap {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.mxr-vu-bar {
+  position: relative;
+  width: 16px;
+  height: 60px;
+  background: var(--ui-surface-3);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--radius-xs);
+  overflow: hidden;
+}
+.mxr-vu-fill {
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 100%;
+  height: 0%;
+  background: linear-gradient(180deg, var(--ui-good), var(--ui-warn), var(--ui-danger));
+}
+.mxr-db-scale {
+  /* Escala dB posicionada con el MISMO travel lineal del fader
+     (−60..+12 dB): antes los ticks se repartían con space-between (posición
+     uniforme) sobre un travel lineal — "+12 +6 0 -6 -12 -∞" no correspondía
+     a las posiciones reales del recorrido. pct = (FADER_MAX − db) / 72. */
+  position: relative;
+  height: 200px;
+  min-width: 30px;
+  font-family: var(--ui-font-mono, monospace); font-weight: 500; font-size: var(--text-2xs); line-height: normal;
+  color: var(--ui-muted);
+}
+.mxr-db-scale::before {
+  /* Titular de la columna de escala (valores con unidad). */
+  content: 'dB';
+  position: absolute;
+  top: -1.35em;
+  right: 0;
+  font-family: var(--label);
+  letter-spacing: .12em;
+  color: var(--ui-faint);
+}
+.mxr-db-scale span {
+  position: absolute;
+  right: 0;
+  transform: translateY(-50%);
+}
+.mxr-db-scale span:nth-child(1) { top: 0%; }       /* +12 */
+.mxr-db-scale span:nth-child(2) { top: 8.33%; }   /* +6 */
+.mxr-db-scale span:nth-child(3) { top: 16.67%; }  /* 0 */
+.mxr-db-scale span:nth-child(4) { top: 25%; }     /* -6 */
+.mxr-db-scale span:nth-child(5) { top: 33.33%; }  /* -12 */
+.mxr-db-scale span:nth-child(6) { top: 100%; }    /* -∞ */
+
+.mxr-adv-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-2);
+  background: var(--ui-panel-strong);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--radius-md);
+}
+.mxr-eqband-row {
+  display: flex;
+  gap: var(--space-1);
+  align-items: center;
+}
+.mxr-eqband { flex: 1; }
+.mxr-eqband-label {
+  font-family: var(--ui-font-label, sans-serif); font-weight: 600; font-size: var(--text-2xs); line-height: normal;
+  color: var(--ui-muted);
+}
+.mxr-eqband-val {
+  font-family: var(--ui-font-mono, monospace); font-weight: 700; font-size: var(--text-2xs); line-height: normal;
+  color: var(--ui-text);
+}
+.mxr-eqband-tag {
+  display: inline-block;
+  padding: 1px 5px;
+  font-family: var(--ui-font-label, sans-serif); font-weight: 700; font-size: var(--text-2xs); line-height: normal;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-radius: var(--radius-xs);
+  background: var(--ui-accent-ghost);
+  color: var(--ui-accent);
+}
+.mxr-ms-row {
+  display: flex;
+  gap: 4px;
+}
+.mxr-btn-ms {
+  flex: 1;
+  padding: 4px; line-height: normal;
+}
+.mxr-reset-btn {
+  padding: 4px var(--space-2);
+  background: transparent;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--radius-sm);
+  color: var(--ui-muted);
+  font-family: var(--ui-font-label, sans-serif); font-weight: 600; font-size: var(--text-2xs); line-height: normal;
+  cursor: pointer;
+}
+.mxr-reset-btn:hover { color: var(--ui-text); border-color: var(--ui-border-strong); }
+
+/* ── Sidebar tab collapse variant ── */
+.sidebar-tab-collapse {
+  padding: var(--space-1);
+  background: var(--ui-panel);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--radius-sm);
+  color: var(--ui-muted);
+  font-size: var(--text-xs);
+  cursor: pointer;
+}
+
+/* ── System chip (header brand center) ── */
+.system-chip {
+  gap: var(--space-1);
+  font-family: var(--ui-font-mono, monospace); font-weight: 700; font-size: var(--text-2xs); line-height: normal;
+  letter-spacing: 0.14em;
+  color: var(--ui-text);
+  text-transform: uppercase;
+}
+.system-dot {
+  width: 6px; height: 6px;
+}
+
+/* ── Logo mark (LG inline en header) ── */
+.logo-mark {
+  background: linear-gradient(135deg, var(--ui-accent), var(--ui-accent-2));
+  color: var(--ui-bg);
+  font-family: var(--ui-font-display);
+  border-radius: var(--radius-md);
+  box-shadow: 0 4px 12px var(--ui-accent-ghost);
+}
+
+/* FIX revisión MEDIO-6: el bloque .toast-container completo era muerto —
+   toast.css (importado después) define las mismas 8 props con equivalentes
+   exactos (16px=1rem, 8px=0.5rem) y gana por orden. */
+
+/* ── Limiter stage chip (mastering chain visualization) ── */
+.limiter {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 4px 8px;
+  background: var(--ui-warn-glow);
+  border: 1px solid var(--ui-warn);
+  border-radius: var(--radius-sm);
+  font-family: var(--ui-font-mono, monospace); font-weight: 700; font-size: var(--text-2xs); line-height: normal;
+  color: var(--ui-warn);
+  text-transform: uppercase;
+}
+
+/* ── ms-control-label variants ── */
+.ms-control-label--bottom { margin-bottom: 4px; }
+.ms-control-label--compact { font-size: var(--text-md); }
+.ms-control-label--grid { display: grid; gap: 2px; }
+.ms-control-label--makeup { color: var(--ui-accent); }
+/* bugfix LOW: italic sintético (Archivo no se self-hostea en italic) → lettering. */
+.ms-control-label--preview { color: var(--ui-muted); letter-spacing: .08em; }
+.ms-control-label--spaced { letter-spacing: 0.12em; }
+
+/* ── margin utility extras ── */
+.mt-xxs { margin-top: 4px; }
+
+/* ── Stems channel upload status ── */
+.mxr-ch-uploading {
+  display: none;
+  font-size: var(--text-xs);
+  color: var(--ui-warn);
+  text-align: center;
+  padding: 4px;
+  font-family: var(--label);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Mixer de stems — estilos que faltaban para el markup generado por
+   mixer-ui.ts (BUGFIX: .mxr-fader-* se generaba SIN ninguna regla CSS y el
+   único bloque estilado, .mxr-fader-placeholder, se destruye con outerHTML al
+   insertar el fader → los faders master y por stem no tenían cuerpo visible ni
+   hit-area, pese a ser role="slider". Estas reglas consumen las custom props
+   que faderHTML ya setea: --knob-top, --fill-h, --zero-top (en % del travel).
+   ═══════════════════════════════════════════════════════════════════════════ */
+.mxr-fader-css {
+  position: relative;
+  width: 36px;
+  height: 200px;
+  touch-action: none;
+}
+.mxr-fader-track {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  top: 0;
+  bottom: 0;
+  width: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--ui-surface-3);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, .35);
+}
+.mxr-fader-zero {
+  position: absolute;
+  top: var(--zero-top, 23%);
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--ui-border);
+}
+.mxr-fader-fill {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: var(--fill-h, 0%);
+  border-radius: var(--radius-pill);
+  background: linear-gradient(180deg, var(--ui-warm-bright), var(--ui-warm));
+}
+.mxr-fader-knob {
+  position: absolute;
+  top: var(--knob-top, 50%);
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 30px;
+  height: 14px;
+  border-radius: var(--radius-xs);
+  background: var(--brass-plate);
+  border: 1px solid color-mix(in srgb, var(--ui-warm) 55%, black);
+  box-shadow: var(--brass-bevel), 0 1px 4px rgba(0, 0, 0, .45);
+}
+.mxr-fader-css:focus-visible {
+  outline: 2px solid var(--ui-warm);
+  outline-offset: 2px;
+}
+
+/* Layout mínimo del markup generado por mixer-ui (antes: sin estilo). */
+.mxr-toolbar, .mxr-transport {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+.mxr-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 88px;
+}
+.mxr-channels {
+  display: flex;
+  gap: var(--space-2);
+  overflow-x: auto;
+}
+.mxr-empty-state, .mxr-empty-library {
+  color: var(--ui-muted);
+  text-align: center;
+  padding: var(--space-4);
+}
+.mxr-seek { width: 100%; }
+.mxr-time {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--ui-text-soft);
+}
+.mxr-title-tag {
+  font-family: var(--label);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--ui-muted);
+}
+.mxr-clear-btn {
+  min-height: 24px;
+  min-width: 24px;
+  padding: 2px var(--space-1);
+}
+.mxr-ch--muted { opacity: .55; }
+.mxr-ch--solo { border-color: var(--ui-border-strong) !important; }
+.mxr-master-ch { border-color: var(--ui-border-strong); }
+.mxr-side-info {
+  color: var(--ui-muted);
+  font-family: var(--mono);
+  font-size: var(--text-2xs);
+}

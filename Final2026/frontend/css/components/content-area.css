@@ -1,0 +1,32 @@
+      /* ═══════════════════════════════════════════════════════════
+   CONTENT AREA
+   ═══════════════════════════════════════════════════════════ */
+      .content {
+        padding: 0;
+        overflow: visible;
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-2);
+        min-height: 100%;
+        height: auto;
+        width: 100%;
+        min-width: 0;
+      }
+      .content-shell {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-3);
+        max-width: 1480px;
+        width: 100%;
+        margin: 0 auto;
+      }
+
+      /* ── Mixer Mode Display Harmonization ── */
+      body.mode-mixer .content-shell > *:not(#mixerContentArea) {
+        display: none !important;
+      }
+      body.mode-mixer #mixerContentArea {
+        display: flex !important;
+      }
+
+

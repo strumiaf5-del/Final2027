@@ -1,0 +1,99 @@
+/* ── Preview ── */
+      .preview-audio {
+        width: 100%;
+        display: grid;
+        gap: var(--space-1);
+        position: relative;
+        z-index: 1;
+        padding: var(--space-2) var(--space-2) var(--space-3);
+        border-radius: var(--radius-lg);
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid color-mix(in srgb, var(--ui-warm-soft) 12%, transparent);
+        box-shadow: inset 0 0 18px rgba(255, 255, 255, 0.02);
+      }
+      .preview-audio audio {
+        width: 100%;
+        border-radius: var(--radius-lg);
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid color-mix(in srgb, var(--ui-warm) 10%, transparent);
+        box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.22);
+      }
+      .process-card-accent {
+        padding: var(--space-2);
+        border-radius: var(--radius-md);
+        background: linear-gradient(135deg, color-mix(in srgb, var(--ui-warm) 7%, transparent), rgba(255, 255, 255, 0.02));
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-1);
+      }
+
+/* ── Preview controls row (Live Preview checkbox + note) ──────────── */
+.preview-controls-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  padding: var(--space-2) var(--space-3);
+  margin-bottom: var(--space-2);
+  background: color-mix(in srgb, var(--ui-warm) 4%, transparent);
+  border: 1px solid color-mix(in srgb, var(--ui-warm) 14%, transparent);
+  border-radius: var(--radius-md);
+}
+
+.preview-controls-row .ms-control-label--preview {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  font-style: normal;
+  color: var(--ui-text);
+  font-weight: 600;
+}
+
+.preview-controls-row .ms-control-label--preview input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--ui-warm);
+}
+
+.preview-controls-note {
+  margin: 0;
+  font-size: var(--text-xs);
+  opacity: 0.75;
+}
+
+/* ── Chain output (pro-insert-rack) ── */
+.chain-output-wrap {
+  margin-top: var(--space-2, var(--space-2));
+  padding: var(--space-3, var(--space-3));
+  border: 1px solid rgba(125, 232, 255, 0.25);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(160deg, rgba(17, 22, 37, 0.9), rgba(26, 30, 54, 0.85));
+  display: grid;
+  gap: var(--space-2, var(--space-2));
+}
+.chain-output-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  color: var(--ui-text, #f4f7ff);
+}
+.chain-output-head strong {
+  color: var(--ui-accent, #23e7ff);
+  font-size: var(--text-md);
+}
+.chain-output-meta {
+  font-family: var(--mono);
+  font-size: var(--text-xs);
+  color: var(--ui-muted, #8995b0);
+}
+.chain-output-wrap audio {
+  width: 100%;
+  border-radius: var(--radius-md);
+}
+.chain-output-actions {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}

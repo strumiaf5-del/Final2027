@@ -1,0 +1,200 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   header.css — CANONICAL HEADER GEOMETRY & LAYOUT (LGMDM)
+   ───────────────────────────────────────────────────────────────────────────
+   Single authority for .app-header: 3-zone flexbox alignment (Left/Center/Right),
+   34px unified action button geometry, and pixel-perfect vertical centering.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── App Header Container ── */
+.app-header, header {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between;
+  height: var(--lg-shell-header-h, clamp(56px, 5vh, 72px)) !important;
+  min-height: var(--lg-shell-header-h, clamp(56px, 5vh, 72px)) !important;
+  max-height: var(--lg-shell-header-h, clamp(56px, 5vh, 72px));
+  padding: 0 var(--space-4) !important;
+  gap: var(--space-4) !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  flex-shrink: 0;
+}
+
+/* ── 1. Left Zone: Brand Lockup ── */
+.header-left {
+  display: flex !important;
+  align-items: center !important;
+  flex: 0 0 auto !important;
+  gap: 12px !important;
+}
+
+.brand-lockup {
+  display: flex !important;
+  align-items: center !important;
+  gap: var(--space-2) !important;
+  user-select: none;
+}
+
+.logo-mark {
+  width: 32px !important;
+  height: 32px !important;
+  flex: 0 0 32px;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center;
+  font-weight: 900 !important;
+  font-size: var(--text-base);
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.brand-copy {
+  display: flex !important;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1px !important;
+}
+
+.brand-copy .logo {
+  font-family: var(--sans);
+  font-size: var(--text-xl) !important;
+  font-weight: 900 !important;
+  letter-spacing: 0.08em !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  line-height: 1.1;
+}
+
+.brand-subtitle {
+  font-family: var(--label) !important;
+  font-size: var(--text-2xs) !important;
+  text-transform: uppercase !important;
+  white-space: nowrap !important;
+  line-height: 1 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* ── 2. Center Zone: Status Chip (Centered) ── */
+.header-center {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center;
+  flex: 1 1 auto !important;
+  gap: var(--space-2) !important;
+  min-width: 0 !important;
+  pointer-events: none;
+}
+
+.system-chip {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center;
+  height: 28px !important;
+  box-sizing: border-box !important;
+  white-space: nowrap !important;
+  pointer-events: auto;
+}
+
+.system-dot {
+  border-radius: 50% !important;
+  display: inline-block !important;
+  flex-shrink: 0;
+}
+
+/* ── 3. Right Zone: Action Tools & Auth ── */
+.header-right {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  flex: 0 0 auto !important;
+  gap: 8px !important;
+}
+
+/* Unified Button Geometry (34px) */
+.header-btn {
+  height: 34px !important;
+  min-height: 34px !important;
+  max-height: 34px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 var(--space-2) !important;
+  font-size: var(--text-sm) !important;
+  font-weight: 700 !important;
+  gap: var(--space-1) !important;
+  box-sizing: border-box !important;
+  white-space: nowrap !important;
+  cursor: pointer !important;
+  line-height: 1 !important;
+  margin: 0 !important;
+}
+
+.header-btn--wide {
+  letter-spacing: 0.05em !important;
+}
+
+/* Square Icon Buttons */
+#historyToggleBtn {
+  width: 34px !important;
+  min-width: 34px !important;
+  max-width: 34px;
+  padding: 0 !important;
+  font-size: var(--text-md) !important;
+}
+
+/* Selector de tema (claro/oscuro): botón con ícono + texto, siempre visible.
+   Antes era icon-only 34px sin label — fácil de no encontrar en el header. */
+#theme-switcher-btn {
+  width: auto !important;
+  min-width: 34px !important;
+  max-width: none;
+  padding: 0 var(--space-2) !important;
+  gap: var(--space-1) !important;
+  font-size: var(--text-md) !important;
+  flex-shrink: 0;
+}
+
+/* User & Session Bar */
+#auth-user-bar {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  height: 34px !important;
+  min-height: 34px;
+  max-height: 34px;
+  padding: 0 4px 0 var(--space-2) !important;
+  box-sizing: border-box;
+  margin: 0 !important;
+}
+
+#auth-user-bar[hidden] {
+  display: none !important;
+}
+
+.auth-user-name {
+  font-size: var(--text-sm) !important;
+  font-weight: 700 !important;
+  color: var(--ui-heading-warm) !important;
+  white-space: nowrap !important;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1 !important;
+}
+
+.auth-admin-btn,
+.auth-logout-btn {
+  height: 26px !important;
+  min-height: 26px !important;
+  max-height: 26px !important;
+  padding: 0 8px !important;
+  font-size: var(--text-sm) !important;
+  font-weight: 700 !important;
+  border-radius: var(--radius-sm, 6px) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+  line-height: 1 !important;
+  margin: 0 !important;
+}

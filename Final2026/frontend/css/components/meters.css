@@ -1,0 +1,341 @@
+      /* ── Analysis panels ── */
+      .analysis-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: var(--space-3);
+      }
+      .analysis-panel {
+        background: var(--ui-surface);
+        border: 1px solid var(--ui-border);
+        border-left: 2px solid color-mix(in srgb, var(--ui-warm-soft) 50%, transparent);
+        border-radius: var(--radius-md);
+        padding: var(--space-2);
+      }
+      .professional-meter {
+        background: var(--ui-surface);
+        border: 1px solid var(--ui-border);
+        border-left: 2px solid color-mix(in srgb, var(--ui-warm-soft) 50%, transparent);
+        border-radius: var(--radius-md);
+        padding: 0.75rem;
+        margin-top: var(--space-3);
+      }
+      .professional-meter h3 {
+        font-size: var(--text-xs);
+        font-family: var(--label);
+        letter-spacing: 0.1em;
+        color: var(--ui-heading-warm);
+        text-transform: uppercase;
+        margin-bottom: var(--space-4);
+      }
+      .professional-meter-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--space-3);
+      }
+      .professional-meter-card {
+        background: var(--ui-surface-2);
+        border: 1px solid var(--ui-border);
+        border-radius: var(--radius-md);
+        padding: var(--space-3);
+        display: grid;
+        gap: 0.15rem;
+      }
+      .professional-meter-card strong {
+        display: block;
+        font-size: var(--text-sm);
+        font-family: var(--mono);
+        color: var(--ui-muted);
+      }
+      .professional-meter-card span {
+        display: block;
+        font-size: var(--text-lg);
+        font-weight: 700;
+        line-height: 1.1;
+      }
+      .professional-meter-card em {
+        display: block;
+        font-size: var(--text-xs);
+        color: var(--ui-muted);
+      }
+      .professional-meter-warning {
+        margin-top: var(--space-4);
+        padding: var(--space-3) 0.75rem;
+        background: color-mix(in srgb, var(--ui-warm) 8%, transparent);
+        border: 1px solid color-mix(in srgb, var(--ui-warm) 14%, transparent);
+        border-radius: var(--radius-md);
+        font-size: var(--text-xs);
+        color: var(--ui-text);
+        line-height: 1.4;
+      }
+      .analysis-panel h3 {
+        font-size: var(--text-xs);
+        font-family: var(--label);
+        letter-spacing: 0.1em;
+        color: var(--ui-heading-warm);
+        text-transform: uppercase;
+        margin-bottom: var(--space-4);
+      }
+      .metric-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        padding: var(--space-1) 0;
+        border-bottom: 1px solid var(--ui-border);
+        font-size: var(--text-sm);
+      }
+      .metric-row:last-child {
+        border: none;
+      }
+      .metric-label {
+        color: var(--ui-muted);
+      }
+      .metric-value {
+        font-family: var(--mono);
+        font-weight: 700;
+      }
+      .metric-value.good {
+        color: var(--ui-good);
+      }
+      .metric-value.warn {
+        color: var(--ui-warn);
+      }
+      .metric-value.bad {
+        color: var(--ui-danger);
+      }
+      .metric-value.neutral {
+        color: var(--ui-text);
+      }
+
+      /* ── Loudness meter ── */
+      .loudness-meter {
+        border-left: 2px solid var(--ui-warn);
+      }
+      .lufs-display {
+        display: flex;
+        align-items: center;
+        gap: var(--space-5);
+        margin-bottom: var(--space-3);
+      }
+      .lufs-bar-track {
+        flex: 1;
+      }
+      /* ── Waveform ── */
+      .waveform-wrap {
+        background: var(--ui-surface);
+        border: 1px solid var(--ui-border);
+        border-left: 2px solid color-mix(in srgb, var(--ui-warm-soft) 50%, transparent);
+        border-radius: var(--radius-md);
+        padding: var(--space-2);
+      }
+      .waveform-wrap h3 {
+        font-size: var(--text-xs);
+        font-family: var(--label);
+        letter-spacing: 0.1em;
+        color: var(--ui-heading-warm);
+        text-transform: uppercase;
+        margin-bottom: var(--space-4);
+        display: flex;
+        align-items: center;
+        gap: var(--space-3);
+      }
+      .waveform-wrap canvas {
+        width: 100%;
+        height: var(--canvas-xs);
+        display: block;
+        border-radius: var(--radius-sm);
+        background: var(--ui-surface-2);
+        cursor: crosshair;
+      }
+      .waveform-legend {
+        display: flex;
+        gap: var(--space-4);
+        margin-top: var(--space-2);
+        font-size: var(--text-xs);
+        font-family: var(--label);
+        color: var(--ui-muted);
+      }
+      /* ── VU Meters ── */
+      .meters-wrap {
+        border-left: 2px solid var(--ui-warn);
+      }
+      .meters-wrap h3 {
+        font-size: var(--text-xs);
+        font-family: var(--label);
+        letter-spacing: 0.1em;
+        color: var(--ui-warn);
+        text-transform: uppercase;
+        margin-bottom: var(--space-4);
+        display: flex;
+        align-items: center;
+        gap: var(--space-2);
+      }
+      .meters-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+      .meter-col {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: var(--space-2);
+      }
+      .meter-col .meter-name {
+        text-transform: uppercase;
+      }
+      .meter-track {
+        width: 26px;
+        height: 130px;
+        background: var(--ui-surface-2);
+        border: 1px solid var(--ui-border);
+        border-radius: var(--radius-xs);
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        align-items: flex-end;
+      }
+      .meter-fill {
+        width: 100%;
+        height: 0%;
+        background: linear-gradient(
+          to top,
+          rgba(211, 181, 110, 0.94) 0%,
+          rgba(211, 181, 110, 0.72) 60%,
+          var(--ui-warn) 80%,
+          var(--ui-danger) 100%
+        );
+        transition: height 0.08s linear;
+        border-radius: 0 0 var(--radius-xs) var(--radius-xs);
+      }
+      .meter-readout {
+        font-variant-numeric: tabular-nums;
+      }
+      .stereo-meter-track {
+        width: 100%;
+        overflow: hidden;
+      }
+      .stereo-meter-fill {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        transition:
+          left 0.1s,
+          width 0.1s;
+      }
+      .stereo-meter-center {
+        position: absolute;
+        left: 50%;
+        top: 0;
+        bottom: 0;
+      }
+
+      .freqbands-grid {
+        margin-top: var(--space-3);
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-1);
+      }
+      .freqband-row {
+        display: flex;
+        align-items: center;
+        gap: var(--space-2);
+      }
+      .freqband-label {
+        width: 74px;
+        flex-shrink: 0;
+      }
+      .freqband-track {
+        flex: 1;
+        overflow: hidden;
+      }
+      .freqband-fill {
+        height: 100%;
+        width: 0%;
+        transition: width 0.1s;
+      }
+      .freqband-val {
+        width: 46px;
+        flex-shrink: 0;
+        text-align: right;
+      }
+
+      /* ── Multiband GR ── */
+      .mb-gr-section {
+        margin-top: var(--space-4);
+        padding-top: var(--space-4);
+      }
+      .mb-gr-grid {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-2);
+      }
+      .mb-gr-col {
+        display: flex;
+        align-items: center;
+        gap: var(--space-2);
+      }
+      .mb-gr-label {
+        width: 68px;
+        flex-shrink: 0;
+        text-transform: uppercase;
+      }
+      .mb-gr-bar-wrap {
+        flex: 1;
+        min-width: 0;
+      }
+      .mb-gr-bar {
+        height: 100%;
+        width: 0%;
+        transition: width 0.12s;
+      }
+      .mb-gr-readout {
+        width: 64px;
+        flex-shrink: 0;
+        text-align: right;
+      }
+      .mb-vu-section {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: var(--space-3);
+        margin-top: var(--space-4);
+      }
+      .mb-vu-label {
+        margin-bottom: var(--space-2);
+      }
+      .mb-vu-row {
+        display: flex;
+        justify-content: space-between;
+        gap: var(--space-2);
+        font-size: var(--text-sm);
+        padding: 0.18rem 0;
+        border-bottom: 1px solid var(--ui-border);
+      }
+      .mb-vu-row:last-child {
+        border-bottom: none;
+      }
+      .mb-vu-key {
+        color: var(--ui-muted);
+      }
+      /* ── FFT ── */
+      .fft-wrap {
+        background: var(--ui-surface);
+        border: 1px solid var(--ui-border);
+        border-left: 2px solid var(--ui-warn);
+        border-radius: var(--radius-md);
+        padding: var(--space-4);
+      }
+      .fft-wrap h3 {
+        font-size: var(--text-xs);
+        font-family: var(--label);
+        letter-spacing: 0.1em;
+        color: var(--ui-warn);
+        text-transform: uppercase;
+        margin-bottom: var(--space-4);
+      }
+      .fft-wrap canvas {
+        width: 100%;
+        height: var(--canvas-md);
+        display: block;
+        border-radius: var(--radius-sm);
+        background: var(--ui-surface-2);
+      }
+

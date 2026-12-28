@@ -1,0 +1,324 @@
+/* ════════════════════════════════════════════════════════════════════════
+   themes-professional.css — CANONICAL COLOR SYSTEM (LGMDM)
+   ────────────────────────────────────────────────────────────────────────
+   Este archivo define el namespace semántico `--ui-*` como el sistema de
+   color canónico del LGMDM. Carga ANTES de themes-professional-skin.css,
+   que aplica los overrides visuales sobre componentes (skin layer).
+
+   Taxonomía `--ui-*` (activa):
+     • `--ui-bg` / `--ui-surface` / `--ui-surface-2` / `--ui-surface-3`
+        → escala de fondos, del más profundo al más elevado
+     • `--ui-panel` / `--ui-panel-strong` → capas translúcidas sobre surface
+     • `--ui-border` / `--ui-border-strong` → bordes y separadores
+     • `--ui-text` / `--ui-text-soft` / `--ui-muted` / `--ui-faint`
+        → escala tipográfica, del más fuerte al más débil
+     • `--ui-accent` / `--ui-accent-2` → acentos primarios / secundarios
+     • `--ui-good` / `--ui-warn` / `--ui-warn-2` / `--ui-warn-glow`
+        → señales semánticas (estados) + variantes amber/warm brand
+     • `--ui-danger` → señal semántica adicional
+     • `--ui-*-ghost` → versiones translúcidas para fondos de hover/active
+     • `--ui-shadow` → shadow predefinida (gradient)
+     • `--ui-warm` / `--ui-warm-soft` / `--ui-warm-bright` → brand amber (Sprint 2)
+     • `--ui-font-display` / `--ui-font-mono` / `--ui-font-label` → familias
+        tipográficas (display=Archivo, mono=IBM Plex Mono, label=Archivo Narrow)
+
+   Notas:
+     • Los radios estructurales (--radius-xs, --radius-sm, --radius, etc.)
+        viven en `tokens.css`, NO aquí.
+     • `--ui-glow` y `--ui-accent-3` fueron eliminados de la documentación
+        (no se usan en código activo).
+
+   Themes soportados:
+      • dark / light + 3 presets cyberpunk (neon-tokyo, acid-terminal,
+         synth-sunset): los 5 son alcanzables desde switcher.ts — el botón
+         TEMA (y Ctrl+T) cicla dark → neon-tokyo → acid-terminal →
+         synth-sunset → light.
+
+   Carga:
+     index.html → tokens.css → reset → themes.css → themes-professional.css
+       → layout-shell → studio → studio-pro → lgmdm-studio → styles → lgmdm → chain-family-tabs
+       → pro-widgets-v2 → pro-insert-rack → responsive → compat-wall
+       → themes-professional-skin.css (LOADED LAST, applies visual skin)
+   ════════════════════════════════════════════════════════════════════════ */
+
+:root {
+  /* ── "Consola grabada" — chasis grafito + panel anodizado + latón héroe ──
+     Materiales de front-panel de gear de mastering: chasis grafito (#0c0e13),
+     placas anodizadas, hairlines de ensamble y latón grabado (--ui-warm*:
+     lettering, VU, marca). --ui-accent es SEÑAL DE MEDICIÓN (curvas, espectros,
+     foco de análisis), no chrome: el chrome se articula con latón. */
+  --ui-bg: #0c0e13;
+  --ui-surface: #151922;
+  --ui-surface-2: #1b202b;
+  --ui-surface-3: #232a38;
+  --ui-panel: rgba(255,255,255,.03);
+  --ui-panel-strong: rgba(255,255,255,.05);
+  --ui-border: rgba(255,255,255,.07);
+  --ui-border-2: rgba(255,255,255,.045);
+  --ui-border-strong: rgba(232,160,32,.30);
+  --ui-text: #edeff3;
+  --ui-text-soft: #c2c8d4;
+  --ui-muted: #8b93a3;
+  --ui-faint: #767e8f;
+  --ui-accent: #2fd0e2;
+  --ui-accent-2: #9b7ce8;
+  --ui-good: #45f6b2;
+  --ui-warn: #ffbd4a;
+  --ui-warn-2: #d97706;
+  --ui-warn-glow: rgba(251, 191, 36, 0.12);
+  --ui-danger: #ff4264;
+
+  /* ── Brand warm amber (latón de consola grabada — el material héroe) ── */
+  --ui-warm:        #e8a020;
+  --ui-warm-soft:   #e7b15a;
+  --ui-warm-bright: #f0b840;
+  /* Completan la familia cálida (bugfix P1-M3): warm-dark/warm-light/warm-rgb
+     no existían en ningún tema — pro-insert-rack y los alias de paleta
+     cyber-*-warm recibían indefinidos. */
+  --ui-warm-dark: #a8720c;
+  --ui-warm-light: #ffd77a;
+  --ui-warm-rgb: 232,160,32;
+
+  --ui-accent-ghost: rgba(47,208,226,.07);
+  --ui-accent2-ghost: rgba(155,124,232,.07);
+  --ui-surface-ghost: rgba(128,128,128,.05);
+  --ui-shadow: 0 16px 40px rgba(0,0,0,.4);
+  --ui-font-display: 'Archivo', system-ui, sans-serif;
+  --ui-font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --ui-font-label: 'Archivo Narrow', 'Archivo', system-ui, sans-serif;
+  --ui-heading-warm: #d4c18d;
+  --ui-text-warm: #fff9e6;
+  --ui-text-on-accent: #1a1206;
+
+  /* ── Materiales "Consola grabada" (recetas de superficie) ──
+     Viven ACÁ y no en la skin porque el login (auth.css) los usa y no carga
+     la skin: con las defs scoped al skin, esas reglas recibían vars
+     indefinidas (fondos de latón invisibles). Se derivan de los tokens --ui-*
+     de cada tema vía color-mix → se adaptan a los 5 temas. */
+  --mat-plate: linear-gradient(180deg,
+      var(--ui-surface-2) 0%,
+      color-mix(in srgb, var(--ui-surface) 82%, var(--ui-surface-3)) 100%);
+  --mat-chassis: linear-gradient(180deg,
+      color-mix(in srgb, var(--ui-surface-2) 55%, var(--ui-surface)) 0%,
+      var(--ui-surface) 100%);
+  --mat-raise: inset 0 1px 0 color-mix(in srgb, var(--ui-text) 7%, transparent),
+               inset 0 -1px 0 rgba(0, 0, 0, .35);
+  --mat-groove: inset 0 1px 2px rgba(0, 0, 0, .35),
+                inset 0 -1px 0 color-mix(in srgb, var(--ui-text) 6%, transparent);
+  --brass-plate: linear-gradient(180deg,
+      var(--ui-warm-bright) 0%, var(--ui-warm) 55%,
+      color-mix(in srgb, var(--ui-warm) 62%, black) 100%);
+  --brass-bevel: inset 0 1px 0 rgba(255, 246, 220, .5),
+                 inset 0 -1px 0 rgba(0, 0, 0, .4);
+  --engrave: 0 1px 0 rgba(0, 0, 0, .55);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Theme presets
+   ───────────────────────────────────────────────────────────── */
+
+/* ── CYBERPUNK PRESETS (3) — ciclables desde el botón TEMA / Ctrl+T ── */
+
+/* 1. Neon Tokyo — lluvia de neón: magenta + cyan sobre índigo casi negro.
+      muted #a297c9 sobre bg #0a0812 ≈ 7.4:1 (AA). */
+:root[data-theme="neon-tokyo"] {
+  --ui-bg: #0a0812;
+  --ui-surface: #120e22;
+  --ui-surface-2: #1a1433;
+  --ui-surface-3: #241c45;
+  --ui-panel: rgba(255,46,196,.05);
+  --ui-panel-strong: rgba(255,46,196,.09);
+  --ui-border: rgba(255,46,196,.22);
+  --ui-border-2: rgba(46,242,255,.20);
+  --ui-border-strong: rgba(255,46,196,.55);
+  --ui-text: #f6f2ff;
+  --ui-text-soft: #d5ccec;
+  --ui-muted: #a297c9;
+  --ui-faint: #8a7eb8;
+  --ui-accent: #ff2ec4;
+  --ui-accent-2: #2ef2ff;
+  --ui-good: #2dffa6;
+  --ui-warn: #ffd23f;
+  --ui-warn-2: #ff9f1c;
+  --ui-warn-glow: rgba(255, 210, 63, 0.25);
+  --ui-danger: #ff3b5c;
+  --ui-accent-ghost: rgba(255,46,196,.14);
+  --ui-accent2-ghost: rgba(46,242,255,.13);
+  --ui-surface-ghost: rgba(255,46,196,.05);
+  --ui-shadow: 0 16px 45px rgba(255,46,196,.18), 0 0 30px rgba(46,242,255,.08);
+  --ui-heading-warm: #ff7ad9;
+  --ui-text-warm: #ffe9fb;
+  --ui-text-on-accent: #19000f;
+}
+
+/* 2. Acid Terminal — hacker tóxico: verde ácido + rosa neón sobre negro verdoso.
+      muted #8fbf9d sobre bg #050a08 ≈ 9.7:1 (AA). */
+:root[data-theme="acid-terminal"] {
+  --ui-bg: #050a08;
+  --ui-surface: #0a1210;
+  --ui-surface-2: #0f1a17;
+  --ui-surface-3: #16241f;
+  --ui-panel: rgba(57,255,20,.05);
+  --ui-panel-strong: rgba(57,255,20,.09);
+  --ui-border: rgba(57,255,20,.20);
+  --ui-border-2: rgba(255,0,160,.20);
+  --ui-border-strong: rgba(57,255,20,.52);
+  --ui-text: #ecffef;
+  --ui-text-soft: #c3eccc;
+  --ui-muted: #8fbf9d;
+  --ui-faint: #77a887;
+  --ui-accent: #39ff14;
+  --ui-accent-2: #ff00a0;
+  --ui-good: #00ff9d;
+  --ui-warn: #ffe600;
+  --ui-warn-2: #ffaa00;
+  --ui-warn-glow: rgba(255, 230, 0, 0.25);
+  --ui-danger: #ff2a6d;
+  --ui-accent-ghost: rgba(57,255,20,.13);
+  --ui-accent2-ghost: rgba(255,0,160,.13);
+  --ui-surface-ghost: rgba(57,255,20,.05);
+  --ui-shadow: 0 16px 45px rgba(0,0,0,.6), 0 0 28px rgba(57,255,20,.10);
+  --ui-heading-warm: #b6ff3d;
+  --ui-text-warm: #f0ffe2;
+  --ui-text-on-accent: #001a05;
+}
+
+/* 3. Synth Sunset — synthwave/outrun: naranja de atardecer + violeta eléctrico
+      sobre púrpura profundo. muted #b3a1d8 sobre bg #140a26 ≈ 8.2:1 (AA). */
+:root[data-theme="synth-sunset"] {
+  --ui-bg: #140a26;
+  --ui-surface: #1b1038;
+  --ui-surface-2: #241649;
+  --ui-surface-3: #2f1e5e;
+  --ui-panel: rgba(255,107,44,.05);
+  --ui-panel-strong: rgba(255,107,44,.09);
+  --ui-border: rgba(255,107,44,.24);
+  --ui-border-2: rgba(180,76,255,.24);
+  --ui-border-strong: rgba(255,120,40,.55);
+  --ui-text: #fbf3ff;
+  --ui-text-soft: #ded0f5;
+  --ui-muted: #b3a1d8;
+  --ui-faint: #9a86c4;
+  --ui-accent: #ff6b2c;
+  --ui-accent-2: #b44cff;
+  --ui-good: #4dffa6;
+  --ui-warn: #ffd166;
+  --ui-warn-2: #ff9f1c;
+  --ui-warn-glow: rgba(255, 209, 102, 0.25);
+  --ui-danger: #ff4d6d;
+  --ui-accent-ghost: rgba(255,107,44,.14);
+  --ui-accent2-ghost: rgba(180,76,255,.15);
+  --ui-surface-ghost: rgba(180,76,255,.06);
+  --ui-shadow: 0 16px 45px rgba(0,0,0,.55), 0 0 30px rgba(180,76,255,.12);
+  --ui-heading-warm: #ffab6b;
+  --ui-text-warm: #ffeede;
+  --ui-text-on-accent: #1f0a00;
+}
+
+/* Legacy utility themes remain usable, but inherit the new semantic system. */
+:root[data-theme="dark"] {
+  /* Dark = la "Consola grabada" canónica (mismos materiales que :root). */
+  --ui-bg: #0c0e13;
+  --ui-surface: #151922;
+  --ui-surface-2: #1b202b;
+  --ui-surface-3: #232a38;
+  --ui-panel: rgba(255,255,255,.03);
+  --ui-panel-strong: rgba(255,255,255,.05);
+  --ui-border: rgba(255,255,255,.07);
+  --ui-border-2: rgba(255,255,255,.045);
+  --ui-border-strong: rgba(232,160,32,.30);
+  --ui-text: #edeff3;
+  --ui-text-soft: #c2c8d4;
+  --ui-muted: #8b93a3;
+  --ui-faint: #767e8f;
+  --ui-accent: #2fd0e2;
+  --ui-accent-2: #9b7ce8;
+  --ui-good: #45f6b2;
+  --ui-warn: #ffbd4a;
+  --ui-warn-2: #d97706;
+  --ui-warn-glow: rgba(251, 191, 36, 0.12);
+  --ui-danger: #ff4264;
+  --ui-accent-ghost: rgba(47,208,226,.07);
+  --ui-accent2-ghost: rgba(155,124,232,.07);
+  --ui-surface-ghost: rgba(128,128,128,.05);
+  --ui-shadow: 0 16px 40px rgba(0,0,0,.4);
+  --ui-heading-warm: #d4c18d;
+  --ui-text-warm: #fff9e6;
+  --ui-text-on-accent: #1a1206;
+
+  /* Alias semánticos (bugfix A2-M3): pro-widgets-v2 consumía
+     --ui-warn-good/warn-warn/warn-bad, que NUNCA existieron (herencia sin
+     fallback). Apuntan a los semánticos reales. */
+  --ui-warn-good: var(--ui-good);
+  --ui-warn-warn: var(--ui-warn);
+  /* BUGFIX: --ui-bad NO EXISTÍA (el token real de rojo semántico es
+     --ui-danger) — este alias resolvía a indefinido. */
+  --ui-warn-bad: var(--ui-danger);
+
+  /* Etiquetas de laboratorio MIX-LAB (bugfix A2-M2): los widgets las
+     consumían sin definición previa en ningún tema. Son "pegatinas de mezcla"
+     de consola: superficie oscura + ink claro en todos los temas (como el VFD
+     del VU-meter). */
+  --lab-violet-fill: #2a1f3d;
+  --lab-violet-ink: #e8d9ff;
+  --lab-green-fill: #16301f;
+  --lab-green-ink: #c8f2d4;
+  --lab-yellow-fill: #3a2f0c;
+  --lab-yellow-ink: #ffe9a8;
+  --lab-red-fill: #3a1418;
+  --lab-red-ink: #ffccd2;
+  --lab-neutral-fill: var(--ui-surface-3);
+  --lab-neutral-ink: var(--ui-text);
+
+  /* Aliases por temperatura de las paletas cyber de widgets (bugfix A2-M7):
+     pro-widgets-v2 y pro-insert-rack consumen cyber-*-warm y nunca hubo defs
+     (caían a herencia). Apuntan a la familia cálida real. */
+  --cyber-blue-warm: var(--ui-warm);
+  --cyber-violet-warm: var(--ui-warm);
+  --cyber-amber-warm: var(--ui-warm-bright);
+}
+:root[data-theme="light"] {
+  /* Light = "taller de día": aluminio claro cepillado (cálido) + latón.
+     Nada de blanco puro: el chasis es metal claro de front-panel. */
+  --ui-bg: #e7e4dd;
+  --ui-surface: #f2efe9;
+  --ui-surface-2: #fbfaf7;
+  --ui-surface-3: #dcd8cf;
+  --ui-panel: rgba(0,0,0,.03);
+  --ui-panel-strong: rgba(0,0,0,.05);
+  --ui-border: rgba(28,25,18,.14);
+  --ui-border-2: rgba(28,25,18,.20);
+  --ui-border-strong: rgba(150,100,10,.40);
+  --ui-text: #211f1a;
+  --ui-text-soft: #4a463c;
+  /* FIX revisión: --ui-muted subido de #677784 (4.6:1 con texto chico) a #55666f (~5.8:1 AA). */
+  --ui-muted: #5d584c;
+  --ui-faint: #665f4e;
+  --ui-accent: #0b6f80;
+  --ui-accent-2: #5a55aa;
+  --ui-good: #16794f;
+  --ui-warn: #9a6400;
+  --ui-warn-2: #7a4e00;
+  --ui-warn-glow: rgba(154, 100, 0, 0.15);
+  --ui-danger: #b53340;
+  --ui-accent-ghost: rgba(11,111,128,.08);
+  --ui-accent2-ghost: rgba(90,85,170,.08);
+  --ui-surface-ghost: rgba(0,0,0,.035);
+  --ui-shadow: 0 14px 32px rgba(60,50,25,.14);
+  /* FIX revisión M9 (agente 3): --shadow-* no se redeclaraban en light y el
+     tema claro heredaba las sombras dark (rgba(0,0,0,.4-.5)) — demasiado
+     duras sobre fondo claro. Mismas estructuras, alfa suave. */
+  --shadow-sm:    0 1px 3px rgba(60,50,25,.10);
+  --shadow:       0 4px 16px rgba(60,50,25,.10);
+  --shadow-elev:  0 8px 24px rgba(60,50,25,.12);
+  --shadow-modal: 0 16px 40px rgba(60,50,25,.15);
+  --ui-heading-warm: #7a6020;
+  --ui-text-warm: #3a2f1a;
+  --ui-text-on-accent: #1a1206;
+  /* Letterpress invertido: sobre aluminio claro el grabado es una sombra
+     clara (el oscuro no se lee). */
+  --engrave: 0 1px 0 rgba(255, 255, 255, .6);
+}
+
+/* Los overrides globales (html, body, body::before) viven en
+   themes-professional-skin.css — se cargan al final del cascade. */

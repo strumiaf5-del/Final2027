@@ -1,0 +1,488 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   RESPONSIVE DESIGN - Mobile First Approach
+
+   Tablet 959px breakpoint is SPLIT between this file (content half:
+   grids, buttons, inputs) and layout-shell.css (shell half: sidebar,
+   content-area geometry). When editing tablet styles, check BOTH files.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ─────────────────────────────────────────────────────────────────────────
+   LGMDM Responsive Breakpoints (canonical, mobile-first)
+   ─────────────────────────────────────────────────────────────────────────
+   480 mobile baseline (smallest phones, icon-only mode)
+   599 mobile upper boundary
+   760 mobile/tablet compact (icon-only fallback, insert rack dock)
+   959 tablet upper / desktop lower (sidebar collapse)
+   1280 wide desktop boundary
+
+   layout-shell.css owns its own shell-half breakpoints (700, 959, 480, height 820).
+   When editing tablet styles, check BOTH this file AND layout-shell.css.
+
+   QA checklist por breakpoint (test con Chrome DevTools responsive mode):
+   ─────────────────────────────────────────────────────────────────────────
+   • 320px (smallest mobile)  : header colapsa a iconos (P2-1).
+   • 480px (mobile baseline)  : full mobile layout, single column.
+   • 599px (mobile upper)    : breakpoint threshold, verificar reflow.
+   • 768px (tablet portrait)  : sidebar docked top, content below.
+   • 960px (desktop lower)    : sidebar docked left, content right.
+   • 1024px (desktop)         : standard layout.
+   • 1440px (wide desktop)    : extended layout.
+   ───────────────────────────────────────────────────────────────────────── */
+
+/* ─────────────────────────────────────────────────────────────────────────
+   TABLET: 600px - 959px (content half — see layout-shell.css:224 for shell half)
+   ───────────────────────────────────────────────────────────────────────── */
+
+@media (max-width: 959px) {
+  /* Layout principal owned by layout-shell.css. */
+
+  /* Console & Meters Grids */
+  .lg-console-main {
+    grid-template-columns: 1fr;
+  }
+
+  .lg-spectrum-row {
+    grid-template-columns: 1fr;
+  }
+
+  .meters-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Buttons */
+  .btn {
+    width: 100%;
+    padding: var(--space-2) 8px;
+  }
+
+  /* Inputs */
+  input[type="range"] {
+    height: var(--lg-range-h, 4px);
+  }
+
+  .fft-wrap canvas, .waveform-wrap canvas {
+    height: var(--canvas-lg);
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   MOBILE: < 600px
+   ───────────────────────────────────────────────────────────────────────── */
+
+@media (max-width: 599px) {
+  html, body {
+    font-size: var(--text-base);
+    /* FIX revisión M7 (agente 2): clip en vez de hidden — hidden convierte
+       a html/body en scroll container y puede romper position:sticky;
+       clip recorta igual sin crear scroll container. */
+    overflow-x: clip;
+  }
+
+  /* HEADER */
+  .app-header {
+    padding: 8px 12px !important;
+    gap: 8px !important;
+  }
+
+  .logo {
+    font-size: var(--text-xl) !important;
+  }
+
+  .header-left,
+  .header-center,
+  .header-right {
+    flex: 1;
+  }
+
+  .header-center {
+    /* !important obligatorio: header.css declara `.header-center { display:
+       flex !important }` y mataba esta regla — el chip CPU/RAM competía con
+       SUITE PRO/RACK/TEMA en pantallas chicas, rompiendo el wrap. */
+    display: none !important;
+  }
+
+  .header-right {
+    justify-content: flex-end;
+    gap: 4px;
+  }
+
+  .header-btn {
+    padding: 4px 8px !important;
+    font-size: var(--text-lg) !important;
+  }
+
+  /* ≤1100px (comentario original): el chip CPU/RAM cede espacio para que
+     SUITE PRO/RACK/TEMA nunca queden fuera de pantalla a la derecha.
+     FIX revisión M8 (agente 2): el @media (max-width:1100px) venía anidado
+     dentro de este bloque ≤599px — redundante (599 ⊂ 1100): las reglas
+     quedan inline en el breakpoint que ya las gobierna (≤599). OJO: el
+     comportamiento NO cambia; si se quisiera ocultar el chip hasta 1100px,
+     hay que sacar estas reglas de acá y ponerlas en un @media propio. */
+  .system-stats {
+    display: none !important;
+  }
+
+  /* F5.9 — En ≤360px: header sin texto, solo iconos. Oculta historyToggleBtn
+     (icon-only clock) para liberar espacio. Mantiene theme-switcher-btn
+     + logout-btn como iconos accesibles via aria-label. */
+  @media (max-width: 360px) {
+    .header-btn > span:not([aria-hidden]) {
+      display: none;
+    }
+    #historyToggleBtn {
+      display: none;
+    }
+    .app-header {
+      padding: 0 4px;
+    }
+    .header-left {
+      flex: 0 0 auto;
+    }
+    .header-right {
+      gap: 2px;
+    }
+  }
+
+  
+  
+  
+  /* PANELS */
+  .panel-block {
+    padding: 8px;
+    gap: var(--space-1);
+  }
+
+  .panel-block label {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+
+  /* Console & Meters Grids */
+  .lg-console-main {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .lg-spectrum-row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .meters-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-1);
+  }
+
+  .mb-vu-section {
+    grid-template-columns: 1fr;
+  }
+
+  .lg-console-topbar {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .lg-console-actions {
+    display: flex;
+    width: 100%;
+    gap: var(--space-1);
+  }
+
+  .lg-console-actions .lg-ghost-btn,
+  .lg-console-actions .lg-primary-btn {
+    flex: 1;
+    text-align: center;
+  }
+
+  .lg-workspace-workspace-tab {
+    padding: var(--space-1) 8px;
+    font-size: var(--text-xs);
+  }
+
+  .lg-console-transport {
+    padding: 8px;
+    gap: var(--space-1);
+  }
+
+  .lg-transport-hint {
+    display: none;
+  }
+
+  /* CARDS */
+  .process-card {
+    padding: 8px;
+  }
+
+  .process-card-header {
+    padding: 4px 0;
+    margin-bottom: var(--space-1);
+  }
+
+  .process-card-body {
+    padding: 0;
+  }
+
+  /* BUTTONS */
+  .btn {
+    width: 100%;
+    padding: 8px var(--space-1);
+    font-size: var(--text-sm);
+    border-radius: var(--radius-xs);
+  }
+
+  .btn-small {
+    padding: 4px;
+    font-size: var(--text-xs);
+  }
+
+  .button-row {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .button-row .btn {
+    flex: 1;
+  }
+
+  /* INPUTS & SLIDERS */
+  input[type="range"] {
+    height: 6px;
+    width: 100%;
+    cursor: pointer;
+  }
+
+  input[type="range"]::-webkit-slider-thumb {
+    width: 24px;
+    height: 24px;
+  }
+
+  input[type="range"]::-moz-range-thumb {
+    width: 24px;
+    height: 24px;
+  }
+
+  input[type="text"],
+  input[type="number"],
+  input[type="email"],
+  input[type="password"],
+  select,
+  textarea {
+    font-size: var(--text-lg); /* Prevenir auto-zoom en iOS */
+    padding: 8px var(--space-1);
+    width: 100%;
+  }
+
+  /* DROPDOWN ZONE */
+  .drop-zone {
+    padding: 12px 8px;
+    border-radius: var(--radius-sm);
+  }
+
+  .drop-zone .icon {
+    font-size: var(--text-xl);
+  }
+
+  .drop-zone p {
+    font-size: var(--text-sm);
+    margin: 4px 0;
+  }
+
+  .fft-wrap canvas, .waveform-wrap canvas {
+    height: var(--canvas-md);
+    width: 100%;
+  }
+
+  /* PRESETS */
+  .preset-btn {
+    padding: var(--space-1) 4px;
+    font-size: var(--text-2xs);
+    border-radius: var(--radius-xs);
+  }
+
+  .param label {
+    font-size: var(--text-xs);
+  }
+
+  .param .val {
+    font-size: var(--text-sm);
+    text-align: right;
+  }
+
+  /* SECTION LABELS */
+  .section-label {
+    font-size: var(--text-sm);
+    padding: 4px 0;
+  }
+
+
+  /* FOOTER */
+  .app-footer {
+    font-size: var(--text-xs);
+    padding: var(--space-1) 8px;
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+    CONSOLIDATED RESPONSIVE RULES (migrated from various files 2026-09-20)
+    
+    Each @media below was extracted from its source file and consolidated
+    to canonical breakpoints. Source attribution in comments.
+    ───────────────────────────────────────────────────────────────────────── */
+
+/* ─────────────────────────────────────────────────────────────────────────
+    WIDE DESKTOP: ≤ 1280px (consolidated from 1120, 1200, 1280)
+    ───────────────────────────────────────────────────────────────────────── */
+
+@media (max-width: 1280px) {
+  /* from chain-family-tabs.css */
+  #pasoCadena.chain-r2 .process-card-body {
+    grid-template-columns: 1fr 1.2fr;
+  }
+
+  /* from pro-insert-rack.css (was 1280px) */
+  .pir-grid {
+    grid-template-columns: repeat(4, minmax(170px, 1fr));
+  }
+
+  /* from utilities.css (was 1120px) */
+  .preset-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+    TABLET UPPER: ≤ 959px (consolidated from 860, 900, 960)
+    ───────────────────────────────────────────────────────────────────────── */
+
+@media (max-width: 959px) {
+  
+  /* from chain-family-tabs.css (was 900px) */
+  #pasoCadena.chain-r2 .process-card-body {
+    grid-template-columns: 1fr;
+  }
+
+  /* from pro-insert-rack.css (was 900px) */
+  .pir-grid {
+    grid-template-columns: repeat(3, minmax(160px, 1fr));
+  }
+
+  /* from utilities.css (was 860px and 900px) */
+  .analysis-grid,
+  .mb-crossover,
+  .control-card .eq4-wrap {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+    MOBILE/TABLET: ≤ 760px (consolidated from 640, 768, 780)
+    ───────────────────────────────────────────────────────────────────────── */
+
+@media (max-width: 760px) {
+  /* (theme-switcher-menu: sin markup ni CSS en ninguna parte — el switcher
+     es #theme-switcher-btn por id, sin menú desplegable; la skin y este
+     archivo ya no tienen reglas del menú) */
+
+  /* from pro-insert-rack.css (docked) */
+  .pro-insert-rack--docked {
+    right: 8px;
+    bottom: 8px;
+    width: calc(100vw - 16px);
+  }
+
+  /* from pro-insert-rack.css (floating) */
+  .pro-insert-rack--floating {
+    left: var(--space-4);
+    top: var(--space-4);
+    width: calc(100vw - 32px);
+  }
+
+  /* from studio-pro.css (was 768px) */
+  header {
+    padding: .52rem .7rem !important;
+  }
+  .pro-dialog [style*="grid-template-columns: 1fr 1fr"],
+  .pro-dialog [style*="grid-template-columns: 1.1fr 1fr"] {
+    grid-template-columns: 1fr;
+  }
+
+    .pro-control-row {
+    grid-template-columns: 1fr;
+  }
+  .pro-control-row select {
+    grid-column: auto;
+  }
+  .pro-control-row output {
+    text-align: left;
+  }
+  .pro-dialog {
+    max-height: 95vh;
+  }
+
+  /* from utilities.css (was 640px) */
+  .preset-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* from utilities.css (was 768px) */
+  .analysis-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+    MOBILE BASELINE: ≤ 480px (consolidated from 360, 480, 560)
+    ───────────────────────────────────────────────────────────────────────── */
+
+@media (max-width: 480px) {
+  /* from utilities.css (was 480px) */
+  body {
+    font-size: var(--text-sm);
+  }
+  .app-header {
+    padding: 0 var(--space-2) !important;
+    gap: var(--space-2) !important;
+  }
+  .sidebar-tab {
+    font-size: var(--text-sm);
+    padding: var(--space-1) var(--space-1);
+  }
+  .ai-panel {
+    right: var(--space-3);
+    left: var(--space-3);
+    width: auto;
+    bottom: 4.8rem;
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+    LANDSCAPE MOBILE: height < 500px
+    ───────────────────────────────────────────────────────────────────────── */
+
+@media (max-height: 500px) and (orientation: landscape) {
+  .app-header {
+    padding: 4px 8px !important;
+  }
+
+  .sidebar {
+    max-height: 120px;
+  }
+
+  .fft-wrap canvas, .waveform-wrap canvas {
+    height: var(--canvas-sm);
+  }
+
+  .process-card {
+    padding: 4px;
+  }
+}
+
+/* Smooth scrolling */
+@supports (scroll-behavior: smooth) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
