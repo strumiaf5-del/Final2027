@@ -46,6 +46,8 @@ logger = logging.getLogger(__name__)
 # ── Config ────────────────────────────────────────────────────────────────────
 
 USERS_DB_PATH  = os.getenv("USERS_DB_PATH", "users_db.json")
+AUTH_DISABLED = os.getenv("AUTH_DISABLED", "0").strip().lower() in ("1", "true", "yes", "on")
+_ADMIN_PASSWORD_BOOTSTRAP_KEY = "_admin_password_bootstrap_v1"
 
 # JWT_SECRET: CRÍTICO para seguridad. Si no está configurado en producción,
 # se genera un valor aleatorio (único por ejecución) en dev, pero se loguea
@@ -61,13 +63,13 @@ def _get_or_generate_jwt_secret() -> tuple[str, bool]:
 _jwt_secret, _JWT_SECRET_WAS_GENERATED = _get_or_generate_jwt_secret()
 JWT_SECRET = _jwt_secret
 
-# Flag экспортируемый para que app.py pueda проверять при старте
+# Flag exportado para que app.py pueda revisar el secreto al arrancar.
 JWT_SECRET_WAS_GENERATED = _JWT_SECRET_WAS_GENERATED
 JWT_EXPIRY_SEC = int(os.getenv("JWT_EXPIRY_HOURS", "168")) * 3600  # 7 días por defecto
 ADMIN_EMAIL    = os.getenv("ADMIN_EMAIL", "admin@master.local")
 
-# ADMIN_PASSWORD: genera una contraseña fuerte aleatoria si no está configurada.
-# El admin debe cambiarla en la primera sesión o configurarla en .env.
+# Con auth activa, el admin inicial debe tener una credencial configurada.
+# El valor aleatorio solo se conserva para el modo de desarrollo sin auth.
 def _get_or_generate_admin_password() -> str:
     password = os.getenv("ADMIN_PASSWORD", "").strip()
     if password:
@@ -75,13 +77,15 @@ def _get_or_generate_admin_password() -> str:
             logger.error("❌ ADMIN_PASSWORD es muy corta (mín. 8 caracteres)")
             raise ValueError("ADMIN_PASSWORD configurado pero es demasiado débil")
         return password
+    if not AUTH_DISABLED:
+        raise RuntimeError("ADMIN_PASSWORD debe configurarse cuando AUTH_DISABLED=0.")
     # Generar una contraseña segura aleatoria: 16 caracteres alfanuméricos + símbolos
     generated = "".join(
         secrets.choice(string.ascii_letters + string.digits + "!@#$%^&*") for _ in range(16)
     )
-    logger.debug(
-        "ADMIN_PASSWORD no configurado. Contraseña generada disponible en logs de debug."
-        " CÁMBIALA en la primera sesión. En producción, define ADMIN_PASSWORD en .env."
+    logger.info(
+        "ADMIN_PASSWORD no configurado con AUTH_DISABLED=1; "
+        "configúralo antes de habilitar autenticación."
     )
     return generated
 
@@ -203,10 +207,17 @@ def bootstrap_admin() -> None:
 
 
 def _bootstrap_admin_locked() -> None:
-    existing = _get_user_by_email(ADMIN_EMAIL)
-    if existing:
-        return
     db = _load_db()
+    existing = next(
+        (user for user in db["users"].values() if (user.get("email") or "").lower() == ADMIN_EMAIL.lower()),
+        None,
+    )
+    if existing:
+        if not AUTH_DISABLED and not db.get(_ADMIN_PASSWORD_BOOTSTRAP_KEY):
+            existing["password_hash"] = _hash_password(ADMIN_PASSWORD)
+            db[_ADMIN_PASSWORD_BOOTSTRAP_KEY] = True
+            _save_db(db)
+        return
     admin_id = str(uuid.uuid4())
     db["users"][admin_id] = {
         "id": admin_id,
@@ -218,12 +229,11 @@ def _bootstrap_admin_locked() -> None:
         "created_at": time.time(),
         "approved_at": time.time(),
     }
+    if not AUTH_DISABLED:
+        db[_ADMIN_PASSWORD_BOOTSTRAP_KEY] = True
     _save_db(db)
 
 # ── FastAPI dependency: usuario actual ────────────────────────────────────────
-
-AUTH_DISABLED = os.getenv("AUTH_DISABLED", "1").strip().lower() in ("1", "true", "yes", "on")
-
 
 def _local_auth_user() -> dict:
     """Usuario local cuando AUTH_DISABLED=1 (login desactivado por configuración)."""
@@ -245,8 +255,8 @@ def get_current_user(
     exfiltar el token via document.cookie. Sigue aceptando Authorization
     header para clientes no-browser (curl, scripts, postman).
 
-    Si AUTH_DISABLED=1 (default actual), se desactiva el login y se devuelve
-    un usuario admin local para no bloquear la consola.
+    AUTH_DISABLED=1 es un bypass explícito de desarrollo que devuelve un
+    usuario admin local; por defecto la autenticación permanece activa.
     """
     if AUTH_DISABLED:
         return _local_auth_user()

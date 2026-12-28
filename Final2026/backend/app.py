@@ -280,6 +280,7 @@ except ImportError:
 
 try:
     from .auth import (
+        AUTH_DISABLED,
         _get_user_by_id,
         _verify_jwt,
         bootstrap_admin,
@@ -296,6 +297,7 @@ try:
     )
 except ImportError:
     from auth import (
+        AUTH_DISABLED,
         _get_user_by_id,
         _verify_jwt,
         bootstrap_admin,
@@ -321,7 +323,7 @@ def verify_ws_token(token: Optional[str]) -> bool:
     misma validación (JWT válido + usuario approved) que ya usaba
     /ws/mix-stream de forma ad-hoc.
     """
-    if os.getenv("AUTH_DISABLED", "1").strip().lower() in ("1", "true", "yes", "on"):
+    if AUTH_DISABLED:
         return True
     if not token:
         return False

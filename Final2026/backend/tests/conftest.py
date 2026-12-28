@@ -40,6 +40,7 @@ sys.path.insert(0, str(BACKEND_DIR))
 _TEST_ROOT = Path(tempfile.mkdtemp(prefix="lgmdm-tests-"))
 os.environ["AUTH_DISABLED"] = "0"
 os.environ["TESTING"] = "1"
+os.environ["JWT_SECRET"] = "test-only-secret-not-for-production"
 os.environ["ADMIN_EMAIL"] = "test-admin@lgmdm.test"
 os.environ["ADMIN_PASSWORD"] = "TestAdmin1234"
 os.environ["USERS_DB_PATH"] = str(_TEST_ROOT / "users_db.json")
